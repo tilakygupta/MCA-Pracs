@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dpp Practicals</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+      --link: #3a6da8;
+      --code-bg: #f4f4f4;
+      --border: #cccccc;
+      --heading: #2c2c2c;
+      --toc-bg: #f9f9f9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.5rem;
+      color: var(--heading);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+      color: var(--heading);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-top: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: var(--heading);
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin-top: 1.2rem;
+      margin-bottom: 0.4rem;
+      color: var(--heading);
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Table of Contents */
+    #table-of-contents {
+      background: var(--toc-bg);
+      border: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      margin-bottom: 2.5rem;
+      display: inline-block;
+      min-width: 280px;
+    }
+
+    #table-of-contents h2 {
+      font-size: 1.1rem;
+      border-bottom: none;
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+    }
+
+    #table-of-contents ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    #table-of-contents > ul > li {
+      margin-bottom: 0.3rem;
+    }
+
+    #table-of-contents ul ul {
+      padding-left: 1.4rem;
+      margin-top: 0.2rem;
+    }
+
+    #table-of-contents li { font-size: 0.93rem; }
+
+    /* Code blocks */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1rem 1.2rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 0.2rem;
+      font-family: sans-serif;
+    }
+
+    .section { margin-bottom: 1.5rem; }
+
+    footer {
+      margin-top: 4rem;
+      font-size: 0.85rem;
+      color: #666;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Dpp Practicals</h1>
+
+<!-- TABLE OF CONTENTS -->
+<div id="table-of-contents">
+  <h2>Table of Contents</h2>
+  <ul>
+    <li><a href="#p1">1. Practical 1 - Socket Programming</a>
+      <ul>
+        <li><a href="#p1-tcp">1.1. TCP</a>
+          <ul>
+            <li><a href="#p1-tcp-client">1.1.1. Client</a></li>
+            <li><a href="#p1-tcp-server">1.1.2. Server</a></li>
+          </ul>
+        </li>
+        <li><a href="#p1-udp">1.2. UDP</a>
+          <ul>
+            <li><a href="#p1-udp-client">1.2.1. Client</a></li>
+            <li><a href="#p1-udp-server">1.2.2. Server</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#p2">2. Practical 2 - RPC Implementation</a>
+      <ul>
+        <li><a href="#p2-client">2.1. Client</a></li>
+        <li><a href="#p2-server">2.2. Server</a></li>
+      </ul>
+    </li>
+    <li><a href="#p3">3. Practical 3 - Clock Synchronization</a></li>
+    <li><a href="#p4">4. Practical 4 - Leader Election Algorithm</a>
+      <ul>
+        <li><a href="#p4-bully">4.1. Bully</a></li>
+        <li><a href="#p4-ring">4.2. Ring</a></li>
+      </ul>
+    </li>
+    <li><a href="#p5">5. Practical 5 - Distributed Mutual Exclusion</a></li>
+    <li><a href="#p6">6. Practical 6 - Parallel Matrix Multiplication</a></li>
+    <li><a href="#p7">7. Practical 7 - Parallel Merge Sort</a></li>
+    <li><a href="#p8">8. Practical 8 - Load Balancing Simulation</a></li>
+    <li><a href="#p9">9. Practical 9 - Fault Tolerance Mechanism</a></li>
+    <li><a href="#p10">10. Practical 10 - MapReduce Word Count</a></li>
+  </ul>
+</div>
+
+<!-- PRACTICAL 1 -->
+<div class="section">
+  <h2 id="p1">1. Practical 1 - Socket Programming</h2>
+  <p>Create a client-server application using TCP/UDP sockets in Python.</p>
+
+  <h3 id="p1-tcp">1.1. TCP</h3>
+
+  <h4 id="p1-tcp-client">1.1.1. Client</h4>
+  <pre><code>import socket
+
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+host = '127.0.0.1'
+port = 5000
+
+client_socket.connect((host, port))
+print('Connected to TCP server')
+
+while True:
+    message = input('Client: ')
+    client_socket.send(message.encode())
+
+    response = client_socket.recv(1024).decode()
+    print("Server: ", response)</code></pre>
+
+  <h4 id="p1-tcp-server">1.1.2. Server</h4>
+  <pre><code>import socket
+
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+host = '127.0.0.1'
+port = 5000
+server_socket.bind((host, port))
+server_socket.listen(5)
+
+print("Waiting for the client to connect...")
+
+conn, addr = server_socket.accept()
+print("Connected to: ", addr)
+
+while True:
+    data = conn.recv(1024).decode()
+
+    if not data:
+        break
+    print("Client: ", data)
+
+    response = input("Server: ")
+    conn.send(response.encode())
+
+conn.close()
+server_socket.close()</code></pre>
+
+  <h3 id="p1-udp">1.2. UDP</h3>
+
+  <h4 id="p1-udp-client">1.2.1. Client</h4>
+  <pre><code>import socket
+
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+host = '127.0.0.1'
+port = 6000
+
+while True:
+    message = input('Client: ')
+    client_socket.sendto(message.encode(), (host, port))
+
+    data, addr = client_socket.recvfrom(1024)
+    print("Server: ", data.decode())</code></pre>
+
+  <h4 id="p1-udp-server">1.2.2. Server</h4>
+  <pre><code>import socket
+
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+host = '127.0.0.1'
+port = 6000
+server_socket.bind((host, port))
+print("UDP server ready...")
+
+while True:
+    data, addr = server_socket.recvfrom(1024)
+    print("Client: ", data.decode())
+
+    response = input("Server: ")
+    server_socket.sendto(response.encode(), addr)</code></pre>
+</div>
+
+<!-- PRACTICAL 2 -->
+<div class="section">
+  <h2 id="p2">2. Practical 2 - RPC Implementation</h2>
+  <p>Develop a simple remote procedure call program using Python's xmlrpc library.</p>
+
+  <h3 id="p2-client">2.1. Client</h3>
+  <pre><code>import xmlrpc.client
+
+proxy = xmlrpc.client.ServerProxy("http://localhost:8000")
+
+print("Addition: ", proxy.add(6, 2))
+print("Subtraction: ", proxy.subtract(6, 2))
+print("Multiplication: ", proxy.multiply(6, 2))
+print("Division: ", proxy.divide(6, 2))</code></pre>
+
+  <h3 id="p2-server">2.2. Server</h3>
+  <pre><code>from xmlrpc.server import SimpleXMLRPCServer
+
+server = SimpleXMLRPCServer(("localhost", 8000))
+print("RPC server running on port 8000")
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "Divided by zero not allowed"
+    return a / b
+
+server.register_function(add, "add")
+server.register_function(subtract, "subtract")
+server.register_function(multiply, "multiply")
+server.register_function(divide, "divide")
+
+server.serve_forever()</code></pre>
+</div>
+
+<!-- PRACTICAL 3 -->
+<div class="section">
+  <h2 id="p3">3. Practical 3 - Clock Synchronization</h2>
+  <p>Implement Cristian's algorithm in a simulated distributed environment.</p>
+
+  <pre><code>def cristian(server_time, t0, t1):
+    rtt = t1 - t0
+    estimated_time = server_time + (rtt / 2)
+    return estimated_time
+
+t0 = 100.0
+t1 = 105.0
+server_time = 102.0
+
+print("Request Time:", t0)
+print("Response Time:", t1)
+print("Server Time:", server_time)
+
+estimated = cristian(server_time, t0, t1)
+print("Sync Time:", estimated)</code></pre>
+</div>
+
+<!-- PRACTICAL 4 -->
+<div class="section">
+  <h2 id="p4">4. Practical 4 - Leader Election Algorithm</h2>
+  <p>Simulate Bully and Ring election algorithms.</p>
+
+  <h3 id="p4-bully">4.1. Bully Algorithm</h3>
+  <pre><code>def bully_election(processes, initiator):
+    print("Process ", initiator, " starts election")
+
+    active_processes = [pid for pid in processes if processes[pid]]
+    higher_process = False
+    for pid in active_processes:
+        if pid > initiator:
+            print("Election message sent to Process", pid)
+            higher_process = True
+
+    if not higher_process:
+        coordinator = initiator
+    else:
+        coordinator = max(pid for pid in processes if processes[pid])
+
+    print("Process", coordinator, "becomes the COORDINATOR")
+
+processes = {
+    1: True,
+    2: True,
+    3: False,
+    4: True,
+    5: False
+}
+
+initiator = 1
+bully_election(processes, initiator)</code></pre>
+
+  <h3 id="p4-ring">4.2. Ring Algorithm</h3>
+  <pre><code>def ring_election(processes, initiator):
+    print("Process", initiator, "starts election")
+
+    active_processes = []
+
+    for pid in processes:
+        if processes[pid]:
+            print("Process", pid, "passes message")
+            active_processes.append(pid)
+
+    coordinator = max(active_processes)
+    print("Process", coordinator, "becomes the COORDINATOR")
+
+processes = {
+    1: True,
+    2: True,
+    3: False,
+    4: True,
+    5: False
+}
+
+initiator = 2
+ring_election(processes, initiator)</code></pre>
+</div>
+
+<!-- PRACTICAL 5 -->
+<div class="section">
+  <h2 id="p5">5. Practical 5 - Distributed Mutual Exclusion</h2>
+  <p>Implement Lamport's mutual exclusion algorithm simulation.</p>
+
+  <pre><code>queue = []
+
+def request_cs(timestamp, pid):
+    queue.append((timestamp, pid))
+    queue.sort()
+    print("Process ", pid, " takes the CS at time ", timestamp)
+
+def release_cs(timestamp, pid):
+    queue.pop(0)
+    print("Process ", pid, " releases the CS")
+
+request_cs(1, 1)
+request_cs(2, 3)
+
+if queue[0][1] == 1:
+    print("Process 1 enters the CS")
+    release_cs(1, 1)</code></pre>
+</div>
+
+<!-- PRACTICAL 6 -->
+<div class="section">
+  <h2 id="p6">6. Practical 6 - Parallel Matrix Multiplication</h2>
+  <p>Implement parallel matrix multiplication using Python's multiprocessing module.</p>
+
+  <pre><code>from multiprocessing import Pool
+
+A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+
+def multiply_row(i):
+    row = []
+    for j in range(2):
+        sum_val = 0
+        for k in range(2):
+            sum_val += A[i][k] * B[k][j]
+        row.append(sum_val)
+    return row
+
+if __name__ == "__main__":
+    with Pool() as p:
+        result = p.map(multiply_row, [0, 1])
+
+    print("Result Matrix")
+    for row in result:
+        print(row)</code></pre>
+</div>
+
+<!-- PRACTICAL 7 -->
+<div class="section">
+  <h2 id="p7">7. Practical 7 - Parallel Merge Sort</h2>
+  <p>Sort an array in parallel using Python's multiprocessing module.</p>
+
+  <pre><code>from multiprocessing import Pool
+
+arr = [8, 5, 3, 6, 1, 0]
+
+def sort_arr(a):
+    return sorted(a)
+
+if __name__ == "__main__":
+    with Pool() as p:
+        result = p.map(sort_arr, [arr[:3], arr[3:]])
+
+    sorted_arr = sorted(result[0] + result[1])
+    print("Sorted Array: ", sorted_arr)</code></pre>
+</div>
+
+<!-- PRACTICAL 8 -->
+<div class="section">
+  <h2 id="p8">8. Practical 8 - Load Balancing Simulation</h2>
+  <p>Simulate static load balancing in distributed systems.</p>
+
+  <pre><code>tasks = [4, 2, 7, 5, 3, 6, 8]
+
+nodes = [0, 0, 0]
+
+for i, task in enumerate(tasks):
+    nodes[i % 3] += task
+
+print("Load Balancing: ", nodes)</code></pre>
+</div>
+
+<!-- PRACTICAL 9 -->
+<div class="section">
+  <h2 id="p9">9. Practical 9 - Fault Tolerance Mechanism</h2>
+  <p>Simulate checkpointing and recovery in distributed systems.</p>
+
+  <pre><code>import random
+
+checkpoint = 0
+
+try:
+    for step in range(1, 6):
+        print("Step ", step)
+
+        checkpoint = step
+
+        if random.random() < 0.5:
+            raise Exception("System Crash")
+
+except:
+    print("Failure Detected!")
+    print("Recovering from checkpoint:", checkpoint)</code></pre>
+</div>
+
+<!-- PRACTICAL 10 -->
+<div class="section">
+  <h2 id="p10">10. Practical 10 - MapReduce Word Count</h2>
+  <p>Develop a simple MapReduce-style word count program.</p>
+
+  <pre><code>text = input("Enter the sentence: ")
+
+words = text.split()
+
+for word in set(words):
+    print(word, ": ", words.count(word))</code></pre>
+</div>
+
+<footer>
+  Created: 2026-05-21 &nbsp;|&nbsp; Dpp Practicals
+</footer>
+
+</body>
+</html>
